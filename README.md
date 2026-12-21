@@ -29,7 +29,14 @@ npm test          # unit tests (feeding rules, learning, progress)
 npm run validate  # check all JSON content only
 ```
 
-Deploy `dist/` to any static HTTPS host (GitHub Pages, Netlify, Cloudflare Pages, …).
+Deploy `dist/` to any static HTTPS host (GitHub Pages, Netlify, Cloudflare Pages, …). The build
+uses relative paths, so it also works from a sub-folder.
+
+### GitHub Pages (automatic)
+
+`.github/workflows/deploy.yml` tests, builds and deploys on every push to `main`.
+One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+The game is then live at `https://<user>.github.io/<repo>/` (HTTPS, so camera and AR work).
 
 ## How to play
 

@@ -13,7 +13,10 @@ const BROWSERS = ['chrome >= 87', 'edge >= 88', 'firefox >= 78', 'safari >= 15',
 
 // HTTPS is required by phones for camera, motion sensors + WebXR. Use `npm run dev -- --host`
 // to open the game from a phone on the same Wi-Fi network.
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, command }) => ({
+  // Relative base so the built site works from any sub-folder, e.g. GitHub Pages
+  // (https://<user>.github.io/<repo>/), without hard-coding the repository name.
+  base: command === 'build' ? './' : '/',
   plugins: [react(), tailwindcss(), ...(mode === 'test' ? [] : [basicSsl()])],
   css: {
     transformer: 'lightningcss',

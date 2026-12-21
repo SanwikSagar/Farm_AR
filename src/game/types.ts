@@ -21,7 +21,7 @@ export interface Animal {
   dietTip: string;
   color: string;
   model: ModelRef;
-  /** Style of the little house in the pet area: "hutch", "barn" or "coop". */
+  /** Style of the little house in the pet area: "hutch", "barn", "coop", "cathouse" or "kennel". */
   home?: string;
   sound: string;
   /** Real-world standing height in metres, used to scale the pet in AR. */

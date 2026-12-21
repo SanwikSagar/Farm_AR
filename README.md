@@ -3,8 +3,8 @@
 A light, free, cross-platform **WebAR** game for children aged 6–12. Pick a pet, learn what is
 in each food, drag food into the bowl, see how the pet reacts and answer a quick question.
 
-- **3 pets:** Coco the rabbit, Milo the calf, Chick the baby chicken – each with its own home (hutch, barn, coop).
-- **16 foods** with real nutrition values (USDA FoodData Central, Feedipedia, NRC).
+- **4 pets:** Coco the rabbit, Mimi the cat, Buddy the puppy and Chick the baby chicken – each with its own home (hutch, cat house, kennel, coop).
+- **18 foods** with real nutrition values (USDA FoodData Central, Feedipedia, NRC, AAFCO).
 - **Animal-specific feeding rules** (Staple / Good extra / Treat / Not safe) with vet-reference sources.
 - **Made for young kids:** big buttons, colour + icon badges, a read-aloud voice, tap-the-bowl shortcut.
 - **No backend, no accounts, no paid services.** Progress is stored on the device (localStorage).
@@ -74,7 +74,7 @@ exactly what is missing.
 
 ### Add an animal
 1. Add an entry to `src/data/animals.json` (`realHeightM` = real height in metres for AR scale,
-   `home` = `hutch` | `barn` | `coop`).
+   `home` = `hutch` | `barn` | `coop` | `cathouse` | `kennel`).
 2. Add a full rule set for it in `feedingRules.json` (at least one `STAPLE`).
 3. Model: `"model": { "glb": "/models/animals/goat.glb", "clips": { "idle": "Idle", "eat": "Eat", "happy": "Jump", "walk": "Walk" } }`.
    GLBs may use Draco, meshopt and KTX2 compression; decoders load only when needed.
@@ -126,7 +126,7 @@ targets (`vite.config.ts`). Tested end-to-end in Chromium (Edge), Firefox and We
 ## Pet animations
 
 Every pet has a full set of procedural animations (no download, smooth on low-end phones):
-idle breathing and blinking, random fidgets (sniffing, hops, grooming, grazing, head shakes,
+idle breathing and blinking, random fidgets (sniffing, hops, grooming, paw licks, stretches, meows, play bows, barks, tail wags,
 pecking, wing flaps), watching the food while it is dragged, excitement as it reaches the bowl,
 then **walk → sniff → bites (crumbs fly, food shrinks, bowl wobbles) → chew → “yum” → happy hop with hearts and sparkles**.
 Unsafe food: sniff → polite “no thanks” (lean back, head shake), the food is nudged out → “?”.
@@ -134,7 +134,7 @@ Tap a pet at any time to make it giggle.
 
 ## Data sources
 
-- Nutrition: USDA FoodData Central (SR Legacy, FDC IDs in `foods.json`); Feedipedia (timothy hay); NRC (1994) Nutrient Requirements of Poultry (chick starter).
-- Feeding rules: House Rabbit Society, RSPCA, Merck Veterinary Manual (links in `feedingRules.json`).
+- Nutrition: USDA FoodData Central (SR Legacy, FDC IDs in `foods.json`); Feedipedia (timothy hay); NRC (1994) Nutrient Requirements of Poultry (chick starter); AAFCO nutrient profiles (cat and puppy food minimums).
+- Feeding rules: House Rabbit Society, RSPCA, Cornell Feline Health Center, ASPCA Poison Control, WSAVA, AAFCO, Merck Veterinary Manual (links in `feedingRules.json`).
 
 **This is a learning game, not veterinary advice.** Always ask a vet before changing a real animal's diet.

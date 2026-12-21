@@ -55,7 +55,7 @@ export function PetSelectionScene() {
         )}
       </div>
 
-      <div className="mx-auto grid w-full max-w-lg grid-cols-3 gap-3 px-4">
+      <div className="mx-auto grid w-full max-w-lg grid-cols-4 gap-2 px-3 sm:gap-3">
         {animals.map((a) => (
           <PetCard
             key={a.id}

@@ -14,10 +14,13 @@
     "hrs_treats": { "title": "House Rabbit Society – Treat foods", "url": "https://rabbit.org/care/diet/treat-foods/" },
     "rspca_rabbit": { "title": "RSPCA – What to feed rabbits", "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/diet" },
     "merck_chocolate": { "title": "Merck Veterinary Manual – Chocolate toxicosis in animals", "url": "https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals" },
-    "merck_grain": { "title": "Merck Veterinary Manual – Grain overload in ruminants", "url": "https://www.merckvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/grain-overload-in-ruminants" },
-    "merck_bloat": { "title": "Merck Veterinary Manual – Bloat in ruminants", "url": "https://www.merckvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/bloat-in-ruminants" },
-    "merck_beef": { "title": "Merck Veterinary Manual – Nutritional requirements of beef cattle", "url": "https://www.merckvetmanual.com/management-and-nutrition/nutrition-beef-cattle/nutritional-requirements-of-beef-cattle" },
-    "merck_poultry": { "title": "Merck Veterinary Manual – Nutritional requirements of poultry", "url": "https://www.merckvetmanual.com/poultry/nutrition-and-management-poultry/nutritional-requirements-of-poultry" }
+    "merck_poultry": { "title": "Merck Veterinary Manual – Nutritional requirements of poultry", "url": "https://www.merckvetmanual.com/poultry/nutrition-and-management-poultry/nutritional-requirements-of-poultry" },
+    "aafco": { "title": "AAFCO – Understanding pet food (complete and balanced nutrient profiles)", "url": "https://www.aafco.org/consumers/understanding-pet-food/" },
+    "wsava": { "title": "WSAVA – Global nutrition guidelines", "url": "https://wsava.org/global-guidelines/global-nutrition-guidelines/" },
+    "aspca_people_foods": { "title": "ASPCA Poison Control – People foods to avoid feeding your pets", "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets" },
+    "cornell_cat": { "title": "Cornell Feline Health Center – Feeding your cat", "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feeding-your-cat" },
+    "rspca_cat": { "title": "RSPCA – What to feed cats", "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/diet" },
+    "rspca_dog": { "title": "RSPCA – What to feed dogs", "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/diet" }
   },
   "rules": {
     "rabbit": {
@@ -36,25 +39,9 @@
       "milk": { "class": "UNSAFE", "say": "No milk for me, thank you! I drink water.", "why": "Grown-up rabbits can't digest milk well. They should drink fresh water.", "sources": ["rspca_rabbit"] },
       "egg": { "class": "UNSAFE", "say": "I only eat plants. Eggs are not bunny food.", "why": "Rabbits are herbivores (plant-eaters). Animal foods like eggs are not part of their diet.", "sources": ["rspca_rabbit"] },
       "chocolate": { "class": "UNSAFE", "say": "Oh no! Chocolate is not safe for animals.", "why": "Chocolate has theobromine, which is poisonous to many animals.", "sources": ["merck_chocolate"] },
-      "chick_feed": { "class": "UNSAFE", "say": "That's chick food, not bunny food!", "why": "Chick feed is made for birds and does not match what rabbits need.", "sources": ["rspca_rabbit"] }
-    },
-    "cow": {
-      "hay": { "class": "STAPLE", "say": "Moo! Hay is my favourite. I eat lots!", "why": "Cows are made to eat grass and hay. Their big tummy (the rumen) needs lots of fibre.", "sources": ["merck_beef"] },
-      "corn": { "class": "SUITABLE", "say": "Corn gives me energy! Just the right amount.", "why": "Corn is a common energy food in balanced cattle feed, given in measured amounts.", "sources": ["merck_beef", "merck_grain"] },
-      "oats": { "class": "SUITABLE", "say": "Oats give me energy to grow!", "why": "Oats are a grain used in balanced cattle feed, given in measured amounts.", "sources": ["merck_beef", "merck_grain"] },
-      "peas": { "class": "SUITABLE", "say": "Peas give me protein to grow big and strong!", "why": "Peas are a protein-rich feed that can be part of a balanced cattle diet.", "sources": ["merck_beef"] },
-      "wheat": { "class": "LIMITED", "say": "Wheat is okay, but only a little at a time.", "why": "Wheat is very starchy. Eating too much grain at once can make a cow very sick (grain overload).", "sources": ["merck_grain"] },
-      "lettuce": { "class": "LIMITED", "say": "A little lettuce is a fun snack!", "why": "Veggies can be a small extra, but grass and hay should be most of a cow's food.", "sources": ["merck_beef"] },
-      "carrot": { "class": "LIMITED", "say": "A carrot is a crunchy treat for me!", "why": "Carrots are a treat for cattle. Pieces should be cut up so they can't cause choking.", "sources": ["merck_beef"] },
-      "apple": { "class": "LIMITED", "say": "Apples are a sweet treat. Just a few!", "why": "Fruit is sugary. Too much sugar and starch can upset a cow's rumen.", "sources": ["merck_grain"] },
-      "banana": { "class": "LIMITED", "say": "Banana is a sweet treat. Just a little!", "why": "Fruit is sugary. Too much sugar and starch can upset a cow's rumen.", "sources": ["merck_grain"] },
-      "broccoli": { "class": "LIMITED", "say": "A little broccoli is okay for me.", "why": "Broccoli is in the cabbage family. Too much can give cattle tummy problems like bloat.", "sources": ["merck_bloat"] },
-      "spinach": { "class": "LIMITED", "say": "A little spinach is okay for me.", "why": "Spinach is high in oxalates, so cattle should only have a little.", "sources": ["merck_beef"] },
-      "sunflower_seeds": { "class": "LIMITED", "say": "Seeds are very rich. Just a little!", "why": "Sunflower seeds are about half fat. Too much fat upsets the microbes in a cow's rumen.", "sources": ["merck_beef"] },
-      "milk": { "class": "LIMITED", "say": "I drank milk when I was tiny. Now I eat grass and hay!", "why": "Very young calves drink milk, but weaned calves like Milo eat forage and drink water.", "sources": ["merck_beef"] },
-      "egg": { "class": "UNSAFE", "say": "I'm a plant-eater. Eggs aren't cow food!", "why": "Cattle are herbivores. Animal foods are not part of their diet.", "sources": ["merck_beef"] },
-      "chocolate": { "class": "UNSAFE", "say": "Oh no! Chocolate is not safe for animals.", "why": "Chocolate has theobromine, which is poisonous to animals, including cattle.", "sources": ["merck_chocolate"] },
-      "chick_feed": { "class": "UNSAFE", "say": "That's chick food, not calf food!", "why": "Chick feed is made for birds. Cattle need feed made for cattle.", "sources": ["merck_beef"] }
+      "chick_feed": { "class": "UNSAFE", "say": "That's chick food, not bunny food!", "why": "Chick feed is made for birds and does not match what rabbits need.", "sources": ["rspca_rabbit"] },
+      "cat_food": { "class": "UNSAFE", "say": "That's cat food! I only eat plants.", "why": "Cat food is made from meat for cats. Rabbits are herbivores (plant-eaters).", "sources": ["rspca_rabbit"] },
+      "dog_food": { "class": "UNSAFE", "say": "That's puppy food! I only eat plants.", "why": "Puppy food is made for dogs. Rabbits are herbivores (plant-eaters).", "sources": ["rspca_rabbit"] }
     },
     "chicken": {
       "chick_feed": { "class": "STAPLE", "say": "Cheep! Chick feed has everything I need!", "why": "Chick starter feed is a complete food with the protein, vitamins and minerals growing chicks need. It should be almost all of their food.", "sources": ["merck_poultry", "nrc_poultry"] },
@@ -72,7 +59,49 @@
       "egg": { "class": "LIMITED", "say": "A little cooked egg gives me protein!", "why": "A little cooked egg is a protein treat for chicks. It must always be cooked, never raw.", "sources": ["merck_poultry"] },
       "hay": { "class": "UNSAFE", "say": "Hay is too long and stringy for me!", "why": "Long strands of hay can get stuck in a chicken's crop (food pouch). Chickens may use it for bedding, not food.", "sources": ["merck_poultry"] },
       "milk": { "class": "UNSAFE", "say": "No milk for me! I drink fresh water.", "why": "Birds can't digest milk sugar (lactose) well. Chicks need fresh, clean water.", "sources": ["merck_poultry"] },
-      "chocolate": { "class": "UNSAFE", "say": "Oh no! Chocolate is not safe for animals.", "why": "Chocolate has theobromine, which is poisonous to animals, including birds.", "sources": ["merck_chocolate"] }
+      "chocolate": { "class": "UNSAFE", "say": "Oh no! Chocolate is not safe for animals.", "why": "Chocolate has theobromine, which is poisonous to animals, including birds.", "sources": ["merck_chocolate"] },
+      "cat_food": { "class": "UNSAFE", "say": "That's cat food, not chick food!", "why": "Cat food is made for cats. Growing chicks need chick feed made for birds.", "sources": ["merck_poultry"] },
+      "dog_food": { "class": "UNSAFE", "say": "That's puppy food, not chick food!", "why": "Puppy food is made for dogs. Growing chicks need chick feed made for birds.", "sources": ["merck_poultry"] }
+    },
+    "cat": {
+      "cat_food": { "class": "STAPLE", "say": "Meow! Cat food has everything I need!", "why": "Cats are carnivores (meat-eaters). A complete cat food has the meat protein and taurine cats must get from their food.", "sources": ["cornell_cat", "aafco", "rspca_cat"] },
+      "egg": { "class": "LIMITED", "say": "A little cooked egg is a tasty treat!", "why": "Cooked egg is a protein treat for cats. Never give raw egg.", "sources": ["aspca_people_foods", "cornell_cat"] },
+      "carrot": { "class": "LIMITED", "say": "A tiny bit of cooked carrot is okay.", "why": "Cats are meat-eaters and don’t need vegetables, but a little cooked carrot is safe.", "sources": ["cornell_cat"] },
+      "broccoli": { "class": "LIMITED", "say": "A tiny bit of broccoli is okay.", "why": "Cats don’t need vegetables, but a little plain cooked broccoli is safe.", "sources": ["cornell_cat"] },
+      "peas": { "class": "LIMITED", "say": "A few peas are okay.", "why": "Peas are safe in small amounts, but cats need meat-based food.", "sources": ["cornell_cat"] },
+      "lettuce": { "class": "LIMITED", "say": "A nibble of lettuce is okay.", "why": "Lettuce is safe but gives cats very little of what they need.", "sources": ["cornell_cat"] },
+      "spinach": { "class": "LIMITED", "say": "Just a tiny bit of spinach for me.", "why": "Spinach has oxalates, which are not good for some cats’ bladders, so only a little.", "sources": ["cornell_cat"] },
+      "apple": { "class": "LIMITED", "say": "A tiny bit of apple is okay.", "why": "Fruit is sugary and cats can’t taste sweetness. Never give apple seeds.", "sources": ["cornell_cat", "aspca_people_foods"] },
+      "banana": { "class": "LIMITED", "say": "A tiny bit of banana is okay.", "why": "Fruit is sugary and not needed by meat-eating cats.", "sources": ["cornell_cat"] },
+      "corn": { "class": "LIMITED", "say": "Just a few corn kernels.", "why": "Cats are meat-eaters, so grains are only a tiny extra.", "sources": ["cornell_cat"] },
+      "wheat": { "class": "LIMITED", "say": "Grains are only a tiny extra for me.", "why": "Cats are meat-eaters, so grains are only a tiny extra.", "sources": ["cornell_cat"] },
+      "oats": { "class": "LIMITED", "say": "A little cooked oatmeal is okay.", "why": "Plain cooked oats are safe in small amounts, but cats need meat-based food.", "sources": ["cornell_cat"] },
+      "sunflower_seeds": { "class": "LIMITED", "say": "Just one or two seeds!", "why": "Seeds are very fatty. Fatty foods can upset a cat’s tummy.", "sources": ["aspca_people_foods"] },
+      "milk": { "class": "UNSAFE", "say": "No milk for me! It upsets my tummy.", "why": "Most grown-up cats can’t digest milk sugar (lactose). Cats need fresh water.", "sources": ["aspca_people_foods", "cornell_cat"] },
+      "hay": { "class": "UNSAFE", "say": "Hay? That’s for bunnies, not cats!", "why": "Cats are meat-eaters and can’t use hay as food.", "sources": ["cornell_cat"] },
+      "chocolate": { "class": "UNSAFE", "say": "Oh no! Chocolate is not safe for animals.", "why": "Chocolate has theobromine, which is poisonous to cats.", "sources": ["merck_chocolate", "aspca_people_foods"] },
+      "chick_feed": { "class": "UNSAFE", "say": "That's chick food, not cat food!", "why": "Chick feed is made for birds. Cats need complete cat food.", "sources": ["cornell_cat"] },
+      "dog_food": { "class": "UNSAFE", "say": "That’s dog food! I need cat food.", "why": "Dog food doesn’t have enough taurine and protein for cats. Eating it instead of cat food can make cats ill.", "sources": ["cornell_cat", "aafco"] }
+    },
+    "dog": {
+      "dog_food": { "class": "STAPLE", "say": "Woof! Puppy food helps me grow big and strong!", "why": "A complete puppy food has the extra protein, fat, calcium and phosphorus growing puppies need.", "sources": ["aafco", "wsava", "rspca_dog"] },
+      "carrot": { "class": "SUITABLE", "say": "Crunchy carrots are a great snack!", "why": "Raw or cooked carrot is a healthy, low-energy snack for dogs, cut into small pieces.", "sources": ["rspca_dog"] },
+      "peas": { "class": "SUITABLE", "say": "Peas are yummy and good for me!", "why": "Plain green peas are a healthy extra for dogs in small amounts.", "sources": ["rspca_dog"] },
+      "lettuce": { "class": "SUITABLE", "say": "A crunchy lettuce snack!", "why": "Plain lettuce is a safe, low-energy snack for dogs.", "sources": ["rspca_dog"] },
+      "broccoli": { "class": "LIMITED", "say": "A little broccoli is okay.", "why": "Broccoli is safe in small amounts, but too much can upset a dog’s tummy.", "sources": ["rspca_dog"] },
+      "spinach": { "class": "LIMITED", "say": "Just a little spinach for me.", "why": "Spinach has oxalates, so dogs should only have a little.", "sources": ["rspca_dog"] },
+      "apple": { "class": "LIMITED", "say": "Apple slices are a sweet treat!", "why": "Apple is a sweet treat for dogs. Remove the core and seeds first.", "sources": ["rspca_dog", "aspca_people_foods"] },
+      "banana": { "class": "LIMITED", "say": "A little banana is a sweet treat!", "why": "Banana is sugary, so it’s only a treat for dogs.", "sources": ["rspca_dog"] },
+      "corn": { "class": "LIMITED", "say": "A few corn kernels are okay. Never the cob!", "why": "Corn kernels are fine in small amounts, but a corn cob can get stuck in a dog’s gut.", "sources": ["rspca_dog"] },
+      "wheat": { "class": "LIMITED", "say": "Grains are only a little extra.", "why": "Grains are fine in small amounts, but puppies need complete puppy food.", "sources": ["rspca_dog"] },
+      "oats": { "class": "LIMITED", "say": "A little cooked oatmeal is okay.", "why": "Plain cooked oats are safe in small amounts for dogs.", "sources": ["rspca_dog"] },
+      "egg": { "class": "LIMITED", "say": "A little cooked egg is a protein treat!", "why": "Cooked egg is a healthy treat for dogs. Never give raw egg.", "sources": ["aspca_people_foods"] },
+      "sunflower_seeds": { "class": "LIMITED", "say": "Just a few seeds, no shells!", "why": "Shelled, unsalted seeds are very fatty, so only a few. Too much fat can upset a dog’s tummy.", "sources": ["aspca_people_foods"] },
+      "milk": { "class": "UNSAFE", "say": "No milk for me! I drink water.", "why": "Most dogs can’t digest milk sugar (lactose) well. It can give them an upset tummy.", "sources": ["aspca_people_foods"] },
+      "hay": { "class": "UNSAFE", "say": "Hay? That’s for bunnies, not puppies!", "why": "Dogs can’t digest hay. It is not dog food.", "sources": ["rspca_dog"] },
+      "chocolate": { "class": "UNSAFE", "say": "Oh no! Chocolate is not safe for animals.", "why": "Chocolate has theobromine, which is poisonous to dogs.", "sources": ["merck_chocolate", "aspca_people_foods"] },
+      "chick_feed": { "class": "UNSAFE", "say": "That's chick food, not puppy food!", "why": "Chick feed is made for birds. Puppies need complete puppy food.", "sources": ["rspca_dog"] },
+      "cat_food": { "class": "UNSAFE", "say": "That’s cat food! It’s too rich for me.", "why": "Cat food is too high in fat and protein to be a dog’s food. Puppies need puppy food.", "sources": ["wsava", "rspca_dog"] }
     }
   }
 }

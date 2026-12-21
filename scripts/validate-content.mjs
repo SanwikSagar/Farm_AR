@@ -36,7 +36,7 @@ const checkModel = (model, owner) => {
 for (const a of animals) {
   for (const k of ['name', 'species', 'intro', 'dietTip', 'realHeightM']) if (a[k] == null) err(`animal ${a.id}: missing ${k}`);
   checkModel(a.model, `animal ${a.id}`);
-  if (a.home && !['hutch', 'barn', 'coop'].includes(a.home)) err(`animal ${a.id}: home must be hutch, barn or coop`);
+  if (a.home && !['hutch', 'barn', 'coop', 'cathouse', 'kennel'].includes(a.home)) err(`animal ${a.id}: home must be hutch, barn, coop, cathouse or kennel`);
   if (!rules[a.id]) { err(`animal ${a.id}: no feeding rules`); continue; }
   if (!Object.values(rules[a.id]).some((r) => r.class === 'STAPLE')) err(`animal ${a.id}: has no STAPLE food`);
 }

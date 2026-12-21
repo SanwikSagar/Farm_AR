@@ -188,6 +188,28 @@ export const FOOD_BUILDERS: Record<string, () => THREE.Object3D> = {
     g.children[1].position.y = 0.06;
     return g;
   },
+  cat_food: () => {
+    const g = pivot();
+    g.add(mesh(geo.cylinder(1.25), '#C7A6E8', [0, 0.035, 0], [0.13, 0.07, 0.13]));
+    g.add(pile(36, '#B5714A', [0.018, 0.012, 0.014], 0.12, 0.05, 17, geo.cone(6)));
+    g.children[1].position.y = 0.06;
+    // Little fish shape on top: cat food is made with meat and fish.
+    const fish = pivot([0, 0.15, 0], mesh(geo.sphere(12), '#F2994A', [0, 0, 0], [0.06, 0.035, 0.02]), mesh(geo.cone(8), '#F2994A', [-0.075, 0, 0], [0.03, 0.04, 0.012], [0, 0, Math.PI / 2]), mesh(geo.sphere(8), '#2E2520', [0.035, 0.01, 0.018], 0.008));
+    fish.rotation.y = 0.5;
+    g.add(fish);
+    return g;
+  },
+  dog_food: () => {
+    const g = pivot();
+    g.add(mesh(geo.cylinder(1.25), '#83B98A', [0, 0.035, 0], [0.14, 0.07, 0.14]));
+    g.add(pile(30, '#9C5B33', [0.022, 0.016, 0.022], 0.13, 0.05, 19, geo.roundBox()));
+    g.children[1].position.y = 0.06;
+    const bone = pivot([0, 0.15, 0], mesh(geo.cylinder(), '#FFF1DC', [0, 0, 0], [0.018, 0.13, 0.018], [0, 0, Math.PI / 2]));
+    for (const x of [-0.065, 0.065]) for (const z of [-0.018, 0.018]) bone.add(mesh(geo.sphere(8), '#FFF1DC', [x, 0, z], 0.024));
+    bone.rotation.set(0.2, 0.4, 0);
+    g.add(bone);
+    return g;
+  },
 };
 
 /** Fallback for new foods that have neither a GLB nor a built-in model: a coloured fruit-like shape. */

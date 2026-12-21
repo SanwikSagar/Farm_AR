@@ -58,7 +58,7 @@ export function FeedingWorld({ animal, surface, interactive, onPetHeight }: Prop
   const eatZ = BOWL.z - mouth + 0.06;
 
   const bowl = useMemo(() => makeBowl(bowlR, animal.color), [bowlR, animal.color]);
-  // The pet's home area, sized so even the calf fits comfortably on it.
+      // The pet's home area, sized so every pet fits comfortably on it.
   const areaRadius = Math.round(Math.max(1.2, -homeZ + 0.62) * 20) / 20;
   const area = useMemo(() => buildPetArea(homeFor(animal.home), areaRadius, animal.color), [animal.home, animal.color, areaRadius]);
   useEffect(() => () => disposeObject(area), [area]);
@@ -101,7 +101,7 @@ export function FeedingWorld({ animal, surface, interactive, onPetHeight }: Prop
       model = m;
       petHolder.current.add(m.root);
       m.onEvent((e) => {
-        if (e === 'moo' || e === 'flap') audio.petSound(animal.sound);
+        if (e === 'meow' || e === 'bark' || e === 'flap') audio.petSound(animal.sound);
         else if (e === 'sniffAir') audio.play('sniff');
       });
       setPet(m);
@@ -433,7 +433,7 @@ export function FeedingWorld({ animal, surface, interactive, onPetHeight }: Prop
         break;
       }
       case 'chew':
-        if (s.actT > (animal.model.procedural === 'cow' ? 1.1 : 0.8)) setAct('yum');
+        if (s.actT > 0.8) setAct('yum');
         break;
       case 'yum':
         if (s.actT > 0.7) {

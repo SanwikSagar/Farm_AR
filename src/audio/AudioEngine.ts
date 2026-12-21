@@ -112,16 +112,27 @@ class AudioEngine {
   petSound(kind: string) {
     if (!this.ctx || this.sfxVol <= 0) return;
     const t = this.ctx.currentTime;
-    if (kind === 'cow') {
-      // "Moo": low sawtooth through a vowel-like filter with a pitch glide.
-      const ctx = this.ctx;
-      const f = ctx.createBiquadFilter();
-      f.type = 'lowpass';
-      f.frequency.setValueAtTime(500, t);
-      f.frequency.linearRampToValueAtTime(900, t + 0.35);
-      f.frequency.linearRampToValueAtTime(400, t + 0.9);
+    if (kind === 'cat') {
+      // "Meow": rising then falling pitch through a vowel-like filter.
+      const f = this.ctx.createBiquadFilter();
+      f.type = 'bandpass';
+      f.frequency.setValueAtTime(900, t);
+      f.frequency.linearRampToValueAtTime(1600, t + 0.25);
+      f.frequency.linearRampToValueAtTime(800, t + 0.6);
+      f.Q.value = 1.5;
       f.connect(this.sfxGain);
-      this.tone(150, t, 0.95, 'sawtooth', 0.35, 115, f);
+      this.tone(520, t, 0.26, 'sawtooth', 0.4, 760, f);
+      this.tone(760, t + 0.24, 0.38, 'sawtooth', 0.4, 470, f);
+    } else if (kind === 'dog') {
+      // Puppy "woof woof": short, low bursts.
+      const f = this.ctx.createBiquadFilter();
+      f.type = 'lowpass';
+      f.frequency.value = 1100;
+      f.connect(this.sfxGain);
+      for (const d of [0, 0.22]) {
+        this.tone(330, t + d, 0.13, 'square', 0.3, 180, f);
+        this.noiseBurst(t + d, 0.08, 0.2, 600);
+      }
     } else if (kind === 'chick') {
       this.tone(2600, t, 0.09, 'sine', 0.3, 3400);
       this.tone(2700, t + 0.14, 0.09, 'sine', 0.3, 3500);

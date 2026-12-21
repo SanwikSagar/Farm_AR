@@ -105,7 +105,7 @@
       "category": "Forage",
       "model": { "procedural": "hay" },
       "color": "#E3C16F",
-      "kidFact": "Hay is dried grass. Rabbits and cows munch it all day!",
+      "kidFact": "Hay is dried grass. Bunnies munch it all day!",
       "fact": "Hay is dried grass. Its long fibres keep plant-eaters' tummies working and wear down rabbit teeth, which never stop growing.",
       "serving": { "text": "A rabbit needs a pile of hay about as big as its body every day", "source": "rspca_rabbit" },
       "nutrition": {
@@ -225,6 +225,36 @@
         "source": { "id": "nrc_poultry", "description": "Typical chick starter targets for chicks 0–6 weeks (NRC, 1994). Each brand's label differs." },
         "note": "Energy is metabolisable energy for chickens.",
         "values": { "kcal": 285, "protein_g": 18, "calcium_mg": 900, "phosphorus_mg": 400 }
+      }
+    },
+    {
+      "id": "cat_food",
+      "name": "Cat Food",
+      "category": "Complete pet food",
+      "model": { "procedural": "cat_food" },
+      "color": "#B5714A",
+      "kidFact": "Cat food is made with meat, because cats are meat-eaters!",
+      "fact": "Cats must get taurine from their food, so a complete cat food includes it. Cats can't stay healthy on dog food or vegetables.",
+      "serving": { "text": "Follow the amount on the cat food label", "source": "aafco" },
+      "nutrition": {
+        "source": { "id": "aafco", "description": "AAFCO minimum levels for a complete adult cat food, per 100 g of dry matter. Each brand's label differs." },
+        "note": "These are minimum levels a complete cat food must reach, not the values of one product.",
+        "values": { "protein_g": 26, "fat_g": 9, "calcium_mg": 600, "phosphorus_mg": 500 }
+      }
+    },
+    {
+      "id": "dog_food",
+      "name": "Puppy Food",
+      "category": "Complete pet food",
+      "model": { "procedural": "dog_food" },
+      "color": "#9C5B33",
+      "kidFact": "Puppy food has extra protein and calcium to help puppies grow!",
+      "fact": "Growing puppies need more protein, calcium and phosphorus than grown-up dogs, so puppy food is made differently from adult dog food.",
+      "serving": { "text": "Follow the amount on the puppy food label", "source": "aafco" },
+      "nutrition": {
+        "source": { "id": "aafco", "description": "AAFCO minimum levels for a complete puppy (growth) food, per 100 g of dry matter. Each brand's label differs." },
+        "note": "These are minimum levels a complete puppy food must reach, not the values of one product.",
+        "values": { "protein_g": 22.5, "fat_g": 8.5, "calcium_mg": 1200, "phosphorus_mg": 1000 }
       }
     }
   ]

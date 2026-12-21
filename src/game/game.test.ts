@@ -6,14 +6,16 @@ import { getPowers } from './nutrition';
 import { emptyProgress, progressOps } from './progress';
 
 const rabbit = getAnimal('rabbit')!;
-const cow = getAnimal('cow')!;
+const cat = getAnimal('cat')!;
+const dog = getAnimal('dog')!;
 const chick = getAnimal('chicken')!;
 const food = (id: string) => getFood(id)!;
 
 describe('feeding rules', () => {
   it('teaches the right staple for each animal', () => {
     expect(getRule('rabbit', 'hay').class).toBe('STAPLE');
-    expect(getRule('cow', 'hay').class).toBe('STAPLE');
+    expect(getRule('cat', 'cat_food').class).toBe('STAPLE');
+    expect(getRule('dog', 'dog_food').class).toBe('STAPLE');
     expect(getRule('chicken', 'chick_feed').class).toBe('STAPLE');
   });
 
@@ -35,7 +37,9 @@ describe('feeding rules', () => {
   it('rejects animal-specific unsafe foods', () => {
     expect(feed(rabbit, food('milk')).eaten).toBe(false);
     expect(feed(chick, food('hay')).eaten).toBe(false);
-    expect(feed(cow, food('egg')).eaten).toBe(false);
+    expect(feed(cat, food('milk')).eaten).toBe(false);
+    expect(feed(cat, food('dog_food')).eaten).toBe(false);
+    expect(feed(dog, food('cat_food')).eaten).toBe(false);
   });
 
   it('treats an unknown animal/food pair as unsafe', () => {
